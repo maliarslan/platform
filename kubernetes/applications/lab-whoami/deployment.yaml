@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-whoami
+  labels:
+    app: lab-whoami
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab-whoami
+  template:
+    metadata:
+      name: lab-whoami
+      labels:
+        app: lab-whoami
+    spec:
+      containers:
+        - name: lab-whoami
+          image: traefik/whoami:v1.12.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 5m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+      restartPolicy: Always
