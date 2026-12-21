@@ -1,0 +1,42 @@
+# --- OS / editor -------------------------------------------------------------
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# --- Terraform ---------------------------------------------------------------
+# Provider plugins, downloaded by `terraform init`
+.terraform/
+# State holds every value Terraform knows, secrets included (e.g. the tunnel
+# token). It goes to R2 later, never to Git.
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+# Variable files usually hold API tokens; commit an example file instead
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+# Saved plans can contain secrets too
+*.tfplan
+# NOTE: .terraform.lock.hcl is NOT ignored on purpose: it pins provider
+# versions and checksums and belongs in Git.
+
+# --- Kubernetes secrets that must never be committed -------------------------
+# Plain (unsealed) Secrets and the Sealed Secrets private key backups.
+# Only SealedSecret manifests (sealed-*.yaml) go into Git.
+*.key
+*-unsealed.yaml
+sealed-secrets-key*.yaml
+kubeconfig*
+*.kubeconfig
+
+# --- Local env / tooling -----------------------------------------------------
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+# Output of scripts/render-and-validate (rendered manifests)
+rendered/
