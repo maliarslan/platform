@@ -13,6 +13,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: lab-whoami
   syncPolicy:
-    # No "automated:" block on purpose: sync by hand first.
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: true
     syncOptions:
       - CreateNamespace=true
