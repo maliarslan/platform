@@ -40,3 +40,7 @@ __pycache__/
 .venv/
 # Output of scripts/render-and-validate (rendered manifests)
 rendered/
+
+
+.claude/settings.local.json
+*.log
