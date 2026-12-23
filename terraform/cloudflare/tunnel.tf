@@ -32,3 +32,14 @@ resource "cloudflare_dns_record" "wildcard" {
   proxied = true
   ttl     = 1
 }
+
+# Token cloudflared uses to connect
+data "cloudflare_zero_trust_tunnel_cloudflared_token" "vps" {
+  account_id = data.cloudflare_zone.main.account.id
+  tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.vps.id
+}
+
+output "tunnel_token" {
+  value     = data.cloudflare_zero_trust_tunnel_cloudflared_token.vps.token
+  sensitive = true
+}
