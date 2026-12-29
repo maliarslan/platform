@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: applications
+  namespace: argocd                                           # its controller watches this namespace
+spec:
+  goTemplate: true                                            # use the {{ .x }} syntax
+  goTemplateOptions: [ "missingkey=error" ]                   # a typo in a variable = error, not an empty value
+  generators:
+    - git:
+        repoURL: https://github.com/maliarslan/platform.git
+        revision: main
+        directories:
+          - path: kubernetes/applications/*                    # one result per folder
+  template:
+    metadata:
+      name: "{{ .path.basename }}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/maliarslan/platform.git
+        targetRevision: main
+        path: kubernetes/charts/service                         # same chart for every app
+        helm:
+          valueFiles:
+            - "../../applications/{{ .path.basename }}/values.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .path.basename }}"
+      syncPolicy:
+        automated:
+          enabled: true
+          selfHeal: true
+          prune: true
+        syncOptions:
+          - CreateNamespace=true
