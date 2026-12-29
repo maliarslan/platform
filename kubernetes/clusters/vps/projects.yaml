@@ -32,3 +32,17 @@ spec:
   clusterResourceWhitelist:
     - group: "*"
       kind: "*"
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: default
+  namespace: argocd
+spec:
+  description: Locked. Every app must name its project
+  sourceRepos: []                  # [] = an empty list: nothing allowed
+  destinations: []
+  clusterResourceWhitelist: []
+  namespaceResourceBlacklist:      # and block every namespaced kind as well
+    - group: "*"
+      kind: "*"
