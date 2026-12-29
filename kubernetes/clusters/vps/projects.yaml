@@ -14,3 +14,21 @@ spec:
     - group: ""                    # "" = the core API group
       kind: Namespace
       name: lab-*
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+spec:
+  description: Components that run the cluster itself
+  sourceRepos:                     # every repoURL used by the four platform apps
+    - https://github.com/maliarslan/platform.git
+    - https://argoproj.github.io/argo-helm
+    - https://traefik.github.io/charts
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"               # quotes needed: a bare * means something else in YAML
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
