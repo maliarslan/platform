@@ -16,7 +16,7 @@ spec:
     metadata:
       name: "{{ .path.basename }}"
     spec:
-      project: default
+      project: workloads
       source:
         repoURL: https://github.com/maliarslan/platform.git
         targetRevision: main
