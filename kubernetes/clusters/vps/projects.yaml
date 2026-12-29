@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: workloads                  # Applications refer to this name
+  namespace: argocd
+spec:
+  description: My own apps, deployed through the shared chart
+  sourceRepos:
+    - https://github.com/maliarslan/platform.git   # must match repoURL in applications.yaml
+  destinations:
+    - server: https://kubernetes.default.svc       # this cluster
+      namespace: lab-*             # only namespaces starting with lab-
+  clusterResourceWhitelist:
+    - group: ""                    # "" = the core API group
+      kind: Namespace
+      name: lab-*
