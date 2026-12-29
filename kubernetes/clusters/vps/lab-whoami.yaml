@@ -8,7 +8,10 @@ spec:
   source:
     repoURL: https://github.com/maliarslan/platform.git
     targetRevision: main
-    path: kubernetes/applications/lab-whoami
+    path: kubernetes/charts/service
+    helm:
+      valueFiles:
+        - ../../applications/lab-whoami/values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: lab-whoami

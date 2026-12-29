@@ -1,0 +1,5 @@
+apiVersion: v2          # chart format for Helm 3, always v2
+name: service           # same as the folder name
+description: Shared chart for my HTTP apps
+type: application       # it renders objects ("library" = only helpers)
+version: 0.1.0          # version of the chart, not of your app

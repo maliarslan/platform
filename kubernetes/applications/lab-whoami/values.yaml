@@ -1,0 +1,16 @@
+replicas: 1
+
+host: "lab-whoami.maliarslan.dev"
+
+image:
+  repository: traefik/whoami
+  tag: v1.12.0
+
+containerPort: 80
+
+resources:
+  requests:
+    cpu: 5m
+    memory: 32Mi
+  limits:
+    memory: 64Mi
