@@ -44,3 +44,5 @@ rendered/
 
 .claude/settings.local.json
 *.log
+
+.scripts/
